@@ -473,48 +473,53 @@ body {
     display: block;
   }
 
-  .mobile-arrow {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
+.mobile-arrow {
+  position: fixed;
 
-    width: 44px;
-    height: 44px;
+  width: 54px;
+  height: 54px;
 
-    border: 0;
-    background-color: transparent;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 
-    z-index: 999;
-    cursor: pointer;
-    opacity: 0.85;
-    padding: 0;
-  }
+  z-index: 999;
+  cursor: pointer;
+  opacity: 0.9;
+  padding: 0;
 
-  .mobile-arrow:active {
-    opacity: 1;
-    transform: translateY(-50%) scale(0.94);
-  }
-
-  .mobile-prev {
-    left: 14px;
-    background-image: url("./arrow-left.svg");
-  }
-
-  .mobile-next {
-    right: 14px;
-    background-image: url("./arrow-right.svg");
-  }
-
-  /* 첫 칸에서는 이전 버튼 희미하게 */
-  .mobile-prev.disabled,
-  .mobile-next.disabled {
-    opacity: 0.22;
-    pointer-events: none;
-  }
+  transform: none;
 }
+
+/* 눌렀을 때 */
+.mobile-arrow:active {
+  opacity: 1;
+  transform: scale(0.94);
+}
+
+/* 왼쪽 화살표: 좌하단 쪽 */
+.mobile-prev {
+  left: 18px;
+  bottom: calc(110px + env(safe-area-inset-bottom));
+  background-image: url("./arrow-left.svg");
+}
+
+/* 오른쪽 화살표: 우상단 쪽 */
+.mobile-next {
+  right: 18px;
+  top: calc(150px + env(safe-area-inset-top));
+  background-image: url("./arrow-right.svg");
+}
+
+/* 비활성화 상태 */
+.mobile-prev.disabled,
+.mobile-next.disabled {
+  opacity: 0.22;
+  pointer-events: none;
+}
+} 
 
 /* 인쇄 설정 */
 @media print {
